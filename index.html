@@ -155,6 +155,34 @@
     .savenote{text-align:left}
     .foot{grid-column:1/-1;margin-top:0}
   }
+  /* desktop: a business card should sit inside one screen. Portrait beside the name, tighter rows, both columns ending level. */
+  @media(min-width:900px){
+    .stage{padding-top:22px;padding-bottom:22px}
+    .cardwrap{width:min(100%,1000px)}
+    .card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 30px;padding:26px 30px 8px}
+    .top{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;text-align:left}
+    .frame{width:98px;height:98px;grid-row:1/4}
+    .top h1{margin:0;font-size:27px;align-self:end}
+    .tag{margin-top:6px;letter-spacing:.16em;font-size:10.5px}
+    .where{justify-content:flex-start;flex-wrap:nowrap;margin-top:5px;align-self:start;font-size:12px}
+    .summary{flex:1;margin-top:16px;padding:14px 16px;font-size:13.5px;line-height:1.58}
+    .summary p{margin:0 0 8px}
+    .stats{margin-top:10px}
+    .stat{padding:8px 4px}
+    .stat b{font-size:18px}
+    .right{display:flex;flex-direction:column}
+    .kicker{margin:14px 2px 7px}
+    .kicker:first-child{margin-top:0}
+    .lk{min-height:42px;padding:8px 12px;font-size:13.5px}
+    .contact a{min-height:45px;padding:6px 13px}
+    .contact .ic{width:29px;height:29px}
+    .contact .t span{font-size:13.5px}
+    .savebox{margin-top:auto;padding-top:12px}
+    .save{min-height:46px}
+    .qr .tile{width:86px;height:86px;padding:6px}
+    .foot a{padding:8px 4px}
+    .foot span{padding:8px 0}
+  }
   /* phones: the save button sits in a bar at the bottom, in reach of the thumb (outside the card, whose blur would trap a fixed element) */
   .mbar{display:none}
   @media(max-width:899px){
