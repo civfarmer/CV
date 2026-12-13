@@ -194,6 +194,9 @@
     html[data-theme="light"] .qr .tile.save .qrgold{background:repeating-linear-gradient(135deg,rgb(255 232 160 / 0.0) 0.0px,rgb(255 232 160 / 0.0) 23.06px,rgb(255 232 160 / 0.33) 27.75px,rgb(255 232 160 / 0.51) 30.41px,rgb(255 232 160 / 0.33) 33.03px,rgb(255 232 160 / 0.0) 37.72px,rgb(255 232 160 / 0.0) 60.81px) 0 0/172.0px 172.0px,repeating-linear-gradient(135deg,rgb(176 124 14 / 0.0) 0.0px,rgb(176 124 14 / 0.0) 8.91px,rgb(176 124 14 / 0.084) 14.29px,rgb(176 124 14 / 0.288) 19.66px,rgb(176 124 14 / 0.48) 25.04px,rgb(176 124 14 / 0.552) 30.41px,rgb(176 124 14 / 0.48) 35.79px,rgb(176 124 14 / 0.288) 41.16px,rgb(176 124 14 / 0.084) 46.54px,rgb(176 124 14 / 0.0) 51.91px,rgb(176 124 14 / 0.0) 60.81px) 0 0/172.0px 172.0px}
   }
   @keyframes vcfGold{to{background-position:172.0px 0}}
+  /* the code appears whole: its two layers are shown together once both of their images have loaded */
+  .qr .tile.save.wait{opacity:0}
+  .qr .tile.save{transition:opacity .35s ease}
   /* phones: the save button sits in a bar at the bottom, in reach of the thumb (outside the card, whose blur would trap a fixed element) */
   .mbar{display:none}
   @media(max-width:899px){
@@ -211,6 +214,8 @@
   @media print{ .herobg,.savebox,.mbar,.qr{display:none!important} }
 </style>
 <style>[data-theme="light"]{color-scheme:only light}</style>
+<link rel="preload" as="image" href="/assets/img/cv-vcf-dots-mask.png">
+<link rel="preload" as="image" href="/assets/img/cv-vcf-gold-mask.png">
 <script src="/assets/zoomfit.js"></script>
 </head>
 <body>
@@ -268,7 +273,7 @@
           <a class="save" href="/christopher-farmer.vcf" type="text/vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg>Save contact</a>
           <div class="savenote">Adds my details, photo and links to your address book.</div>
         </div>
-        <div class="qr"><div class="tile save" role="img" aria-label="QR code that opens Christopher Farmer's contact card"><span class="qrbase"></span><span class="qrgold"></span></div><small>Scan to save the contact on your phone</small></div>
+        <div class="qr"><div class="tile save" role="img" aria-label="QR code that saves Christopher Farmer's contact details"><span class="qrbase"></span><span class="qrgold"></span></div><script>(function(){var t=document.currentScript.previousElementSibling,n=0;if(!t)return;t.classList.add("wait");function done(){if(++n>=2)t.classList.remove("wait")}["/assets/img/cv-vcf-dots-mask.png","/assets/img/cv-vcf-gold-mask.png"].forEach(function(u){var i=new Image;i.onload=i.onerror=done;i.src=u});setTimeout(function(){t.classList.remove("wait")},2500)})();</script><small>Scan to save the contact on your phone</small></div>
       </div>
     </div>
 
