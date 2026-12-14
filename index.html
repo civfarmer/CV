@@ -214,7 +214,7 @@
   html.pz body,html.pz .stage{min-height:calc(100vh / var(--pz,1));min-height:calc(100svh / var(--pz,1))}
   /* the moving lake scene from Briefings, over the Geneva backdrop; the older skyline drawing is retired here */
   .skyline-canvas{display:none!important}
-  .bf-sky{position:fixed;left:0;right:0;bottom:0;width:100vw;height:clamp(260px,44vh,470px);z-index:-1;pointer-events:none;opacity:.46;
+  .bf-sky{position:fixed;left:0;right:0;bottom:0;width:100vw;height:clamp(280px,54vh,580px);z-index:-1;pointer-events:none;opacity:.46;
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 46%);mask-image:linear-gradient(180deg,transparent,#000 46%)}
   html[data-theme="light"] .bf-sky{opacity:.6}
   @media print{.bf-sky{display:none!important}}
@@ -333,19 +333,27 @@
       T={ink:v('--muted','#7d8ba3'),acc:v('--accent','#43b3a6'),gold:v('--gold','#d4b24c'),light:root.getAttribute('data-theme')==='light'}; }
     var jet=[],puffs=[],lastPuff=0, B=[], rnd=(function(s){ return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; })(20261204);
     for(var i=0;i<26;i++) B.push({x:i/26+rnd()*0.012,w:0.026+rnd()*0.014,h:16+rnd()*30,m:rnd()>0.45,l:rnd()});
-    function J(){ this.r(true); } J.prototype.r=function(first){ this.x=w*0.744+(Math.random()*6-3); this.y=h-32; this.vx=0.15+Math.random()*0.5; this.vy=-(4+Math.random()*2.8); this.a=first?Math.random():0; this.l=0.5+Math.random()*0.6; this.s=0.6+Math.random()*1.5; };
-    function size(){ w=cvs.width=cvs.clientWidth; h=cvs.height=cvs.clientHeight; if(!jet.length&&w&&h){ for(var q=0;q<170;q++) jet.push(new J()); for(var q2=0;q2<70;q2++){ var jb=new J(); jb.b=true; jet.push(jb); } } if(!anim){ for(var k=0;k<60;k++) step(); draw(performance.now()); } }
+    function J(){ this.r(true); } J.prototype.r=function(first){ this.x=w*JX+(Math.random()*6-3); this.y=h-32; this.vx=0.15+Math.random()*0.5; this.vy=-(4+Math.random()*2.8); this.a=first?Math.random():0; this.l=0.5+Math.random()*0.6; this.s=0.6+Math.random()*1.5; };
+    /* On a screen wide enough to leave room beside the card, the landmarks move into that room: the sun and the cathedral to the left of the card,
+       the Jet d'Eau to the right, with a peak of the Mont Blanc range behind each. On a phone the card fills the screen and the scene keeps its usual layout. */
+    var JX=0.744, CX=0.275, SX=0.86, FAR0=[[0,.6],[.07,.5],[.14,.55],[.24,.33],[.29,.4],[.36,.2],[.41,.3],[.46,.25],[.54,.4],[.64,.46],[.78,.42],[.9,.52],[1,.5]], SNOW0=[[.24,.33],[.36,.2],[.46,.25]], FAR=FAR0, SNOW=SNOW0;
+    function place(){ JX=0.744; CX=0.275; SX=0.86; FAR=FAR0; SNOW=SNOW0; var c=D.querySelector('.card'); if(!c||w<900) return;
+      var r=c.getBoundingClientRect(), l=r.left, g=w-r.right; if(l<110||g<110) return;
+      CX=l*0.6/w; SX=l*0.26/w; JX=(r.right+g*0.46)/w;
+      FAR=[[0,.5],[CX*0.3,.42],[CX*0.72,.29],[CX*1.1,.4],[CX*1.6,.5],[.36,.55],[.5,.5],[.64,.55],[JX-.1,.5],[JX-.05,.34],[JX-.012,.2],[JX+.03,.32],[1,.42]];
+      SNOW=[[CX*0.72,.29],[JX-.012,.2]]; }
+    function size(){ w=cvs.width=cvs.clientWidth; h=cvs.height=cvs.clientHeight; place(); if(!jet.length&&w&&h){ for(var q=0;q<170;q++) jet.push(new J()); for(var q2=0;q2<70;q2++){ var jb=new J(); jb.b=true; jet.push(jb); } } if(!anim){ for(var k=0;k<60;k++) step(); draw(performance.now()); } }
     function step(){ jet.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.085; p.vx+=0.012; p.a+=0.011; if(p.a>=p.l||p.y>h-28) p.r(); }); }
     function poly(pts,base){ ctx.beginPath(); ctx.moveTo(0,base); pts.forEach(function(p){ ctx.lineTo(p[0]*w,h*p[1]); }); ctx.lineTo(w,base); ctx.closePath(); ctx.fill(); }
     function draw(ts){ if(!w||!h) return; if(!T) tok(); var t=ts/1000, base=h-30, L=T.light; ctx.clearRect(0,0,w,h);
       /* sun or moon */
-      var sx=w*0.86, sy=h*0.3; var g=ctx.createRadialGradient(sx,sy,2,sx,sy,70); g.addColorStop(0,L?'rgba(212,165,60,.55)':'rgba(230,220,190,.4)'); g.addColorStop(1,'rgba(0,0,0,0)');
+      var sx=w*SX, sy=h*0.3; var g=ctx.createRadialGradient(sx,sy,2,sx,sy,70); g.addColorStop(0,L?'rgba(212,165,60,.55)':'rgba(230,220,190,.4)'); g.addColorStop(1,'rgba(0,0,0,0)');
       ctx.fillStyle=g; ctx.fillRect(sx-70,sy-70,140,140); ctx.globalAlpha=L?0.8:0.6; ctx.fillStyle=L?T.gold:'#e9e2c8'; ctx.beginPath(); ctx.arc(sx,sy,15,0,6.3); ctx.fill();
       /* Mont Blanc massif, far */
-      var far=[[0,.6],[.07,.5],[.14,.55],[.24,.33],[.29,.4],[.36,.2],[.41,.3],[.46,.25],[.54,.4],[.64,.46],[.78,.42],[.9,.52],[1,.5]];
+      var far=FAR;
       ctx.globalAlpha=L?0.42:0.16; ctx.fillStyle=L?'#b3b8ad':T.ink; poly(far,base);
       ctx.globalAlpha=L?0.85:0.3; ctx.fillStyle=L?'#ffffff':'#dfe6f0';
-      [[.24,.33],[.36,.2],[.46,.25]].forEach(function(p){ var x=p[0]*w,y=p[1]*h; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-w*0.022,y+h*0.07); ctx.lineTo(x-w*0.006,y+h*0.05); ctx.lineTo(x+w*0.004,y+h*0.075); ctx.lineTo(x+w*0.02,y+h*0.06); ctx.closePath(); ctx.fill(); });
+      SNOW.forEach(function(p){ var x=p[0]*w,y=p[1]*h; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-w*0.022,y+h*0.07); ctx.lineTo(x-w*0.006,y+h*0.05); ctx.lineTo(x+w*0.004,y+h*0.075); ctx.lineTo(x+w*0.02,y+h*0.06); ctx.closePath(); ctx.fill(); });
       /* the Saleve: a long flat-topped cliff */
       ctx.globalAlpha=L?0.7:0.26; ctx.fillStyle=L?'#9aa08f':T.ink; poly([[.4,1],[.47,.63],[.52,.6],[.7,.585],[.88,.6],[.95,.66],[1,.7]],base);
       /* clouds */
@@ -358,7 +366,7 @@
       ctx.globalAlpha=L?0.85:0.4; ctx.fillStyle=L?'#868b7b':T.ink; ctx.fillRect(0,base-4,w,4);
       B.forEach(function(b){ var x=b.x*w, bw=Math.max(14,b.w*w), bh=b.h; ctx.fillRect(x,base-4-bh,bw,bh); if(b.m){ ctx.beginPath(); ctx.moveTo(x,base-4-bh); ctx.lineTo(x+bw*0.14,base-4-bh-7); ctx.lineTo(x+bw*0.86,base-4-bh-7); ctx.lineTo(x+bw,base-4-bh); ctx.closePath(); ctx.fill(); } });
       /* St Pierre: two towers and a spire */
-      var cx=w*0.275-17; ctx.fillRect(cx,base-52,34,48); ctx.fillRect(cx-9,base-70,12,66); ctx.fillRect(cx+31,base-64,12,60);
+      var cx=w*CX-17; ctx.fillRect(cx,base-52,34,48); ctx.fillRect(cx-9,base-70,12,66); ctx.fillRect(cx+31,base-64,12,60);
       ctx.fillStyle=T.acc; ctx.globalAlpha=L?0.75:0.55; ctx.beginPath(); ctx.moveTo(cx+11,base-52); ctx.lineTo(cx+17,base-98); ctx.lineTo(cx+23,base-52); ctx.closePath(); ctx.fill();
       /* lit windows after dark */
       if(!L){ ctx.fillStyle=T.gold; B.forEach(function(b,k){ if(b.l>0.5){ ctx.globalAlpha=0.35+0.25*Math.sin(t*0.6+k); ctx.fillRect(b.x*w+4,base-4-b.h*0.6,2,2); ctx.fillRect(b.x*w+10,base-4-b.h*0.35,2,2); } }); }
@@ -385,7 +393,7 @@
       ctx.globalAlpha=1; }
     function loop(ts){ if(!D.hidden){ step(); draw(ts); } requestAnimationFrame(loop); }
     window.addEventListener('resize',size); try{ new MutationObserver(function(){ T=null; if(!anim) draw(performance.now()); }).observe(root,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
-    size(); if(anim) requestAnimationFrame(loop);
+    size(); if(anim) requestAnimationFrame(loop); window.addEventListener('load',size); setTimeout(size,1500);
   }
   function boot(){ try{ sky(true); }catch(e){} }
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',boot); else boot();
