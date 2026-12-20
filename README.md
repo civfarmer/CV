@@ -1,9 +1,9 @@
-# civfarmer.github.io/CV/
+# civfarmer.com/CV/
 
 This repository serves one page: **Christopher I. V. Farmer's contact card** at
-<https://civfarmer.github.io/CV/>, the address printed on his business cards.
+<https://civfarmer.com/CV/>, the address printed on his business cards.
 
-The portfolio itself moved to <https://civfarmer.github.io/> (repository
+The portfolio itself moved to <https://civfarmer.com/> (repository
 [civfarmer/civfarmer.github.io](https://github.com/civfarmer/civfarmer.github.io)).
 Every page that used to live here forwards to the same path there: the HTML pages in this
 repository are forwarding pages, and `404.html` sends anything else (the generated Meridian
